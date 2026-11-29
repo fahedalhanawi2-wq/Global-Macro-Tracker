@@ -1,6 +1,6 @@
 # Global Macroeconomic Volatility Dashboard
 
-A Python pipeline that pulls live market data for the S&P 500, crude oil and gold and shows how they moved against each other. Every series is rebased to 100 on the first day, so a $6,600 stock index and a $95 barrel of oil sit on one scale. A GitHub Actions workflow re-runs it every Monday, so the chart and the table below stay current.
+A Python pipeline that pulls live market data for the S&P 500, crude oil and gold and shows how they moved against each other. Every series is rebased to 100 on the first day, so a stock index near 7,000 points and a barrel of oil under $100 sit on one scale. A GitHub Actions workflow re-runs it every Monday, so the chart and the table below stay current.
 
 ![Base-100 dashboard: S&P 500, crude oil and gold](Normalized_Macro_Dashboard.png)
 
