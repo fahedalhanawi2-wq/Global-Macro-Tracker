@@ -1,0 +1,42 @@
+name: Update macro dashboard
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # every Monday, 06:17 UTC (09:17 in Baghdad)
+  workflow_dispatch:        # "Run workflow" button for a manual refresh
+  push:                     # TEMPORARY: one test run on this branch, removed before merge
+    branches: [weekly-dashboard]
+
+permissions:
+  contents: write           # lets the workflow commit the new chart and README table
+
+concurrency:
+  group: macro-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Build the dashboard
+        run: python macro_tracker.py
+
+      - name: Commit and push
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add Normalized_Macro_Dashboard.png README.md
+          git commit -m "Weekly dashboard update" || exit 0
+          git pull --rebase
+          git push
