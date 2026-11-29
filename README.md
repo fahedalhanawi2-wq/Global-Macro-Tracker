@@ -7,7 +7,19 @@ A Python pipeline that pulls live market data for the S&P 500, crude oil and gol
 ## Latest numbers
 
 <!-- MACRO-SUMMARY:START -->
-*Filled in automatically by `macro_tracker.py` on its next run.*
+*Window: 29 Oct 2026 to 27 Nov 2026 (21 trading days). Last updated 29 Nov 2026.*
+
+| Asset | Last close | Change over window | Annualised volatility |
+|---|---:|---:|---:|
+| S&P 500 | 7,297.49 | -5.5% | 32.4% |
+| Crude Oil | 83.08 | -18.5% | 50.9% |
+| Gold | 3,668.50 | -9.0% | 37.8% |
+
+| Correlation of daily moves | |
+|---|---:|
+| S&P 500 vs Crude Oil | -0.49 |
+| S&P 500 vs Gold | +0.59 |
+| Crude Oil vs Gold | -0.57 |
 <!-- MACRO-SUMMARY:END -->
 
 - **Change over window:** last close vs. first close in the window.
